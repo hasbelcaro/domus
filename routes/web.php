@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\SpaController;
 use Illuminate\Support\Facades\Route;
+use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,4 +16,18 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+// Rutas de autenticación para SPA
+Route::post('/login', [LoginController::class, 'login'])
+    ->middleware(['guest'])
+    ->name('login');
+
+Route::post('/logout', [LoginController::class, 'logout'])
+    ->middleware(['auth'])
+    ->name('logout');
+
+Route::post('/register', [RegisteredUserController::class, 'store'])
+    ->middleware(['guest'])
+    ->name('register');
+
+// SPA Route - debe ir al final
 Route::get('{path}', SpaController::class)->where('path', '(.*)');

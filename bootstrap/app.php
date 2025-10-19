@@ -19,6 +19,18 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
         $middleware->throttleApi();
 
+        // Configurar CORS para SPA
+        $middleware->api(prepend: [
+            \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
+        ]);
+
+        // Excluir rutas de autenticación del middleware CSRF
+        $middleware->validateCsrfTokens(except: [
+            'login',
+            'logout',
+            'register',
+        ]);
+
         $middleware->alias([
             'apply_locale' => \App\Http\Middleware\ApplyLocale::class,
             'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,

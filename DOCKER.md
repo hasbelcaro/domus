@@ -168,11 +168,50 @@ docker-compose exec app chmod -R 755 storage
 docker-compose exec app chmod -R 755 bootstrap/cache
 ```
 
+### Error "Argh! Network Error" en login
+```bash
+# Verificar que APP_URL esté configurada correctamente
+docker-compose exec app cat .env | grep APP_URL
+
+# Si no es http://localhost:8000, corregir:
+docker-compose exec app sed -i 's|APP_URL=http://localhost|APP_URL=http://localhost:8000|' .env
+
+# Limpiar caché y reiniciar
+docker-compose exec app php artisan config:clear
+docker-compose restart app
+```
+
 ### Reconstruir completamente
 ```bash
 docker-compose down -v
 docker system prune -f
 docker-compose up --build
+```
+
+## 🔐 Autenticación
+
+### Credenciales de prueba
+- **Email**: luke@jedi.com
+- **Contraseña**: 123123
+
+### Endpoints de autenticación
+- **Login**: `POST /login`
+- **Logout**: `POST /logout`
+- **Registro**: `POST /register`
+
+### Ejemplo de uso con cURL
+```bash
+# Login
+curl -X POST http://localhost:8000/login \
+  -H "Content-Type: application/json" \
+  -H "X-Requested-With: XMLHttpRequest" \
+  -d '{"email": "luke@jedi.com", "password": "123123"}'
+
+# Logout (requiere autenticación)
+curl -X POST http://localhost:8000/logout \
+  -H "Content-Type: application/json" \
+  -H "X-Requested-With: XMLHttpRequest" \
+  -b cookies.txt
 ```
 
 ## 📚 Recursos Adicionales
