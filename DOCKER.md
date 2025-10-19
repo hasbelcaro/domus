@@ -40,10 +40,12 @@ docker-compose exec node npm run build
 - **mysql**: Base de datos MySQL 8.0
 - **redis**: Cache y sesiones Redis
 - **node**: Compilación de assets Vue.js
+- **phpmyadmin**: Interfaz web para administrar MySQL
 
 ## 🌐 Puertos
 
-- **Aplicación**: http://localhost:8080
+- **Aplicación**: http://localhost:8000
+- **phpMyAdmin**: http://localhost:8080
 - **MySQL**: localhost:3306
 - **Redis**: localhost:6379
 
@@ -108,6 +110,13 @@ El archivo `.env` se genera automáticamente con la configuración correcta para
 - **Usuario**: laravel_user
 - **Contraseña**: laravel_password
 
+### phpMyAdmin
+- **URL**: http://localhost:8080
+- **Usuario**: laravel_user
+- **Contraseña**: laravel_password
+- **Usuario root**: root
+- **Contraseña root**: root_password
+
 ### Redis
 - **Host**: redis
 - **Puerto**: 6379
@@ -139,9 +148,16 @@ docker/
 
 ## 🚨 Solución de Problemas
 
-### Puerto 8080 ya en uso
+### Puerto 8000 ya en uso
 ```bash
 # Cambiar puerto en docker-compose.yml
+ports:
+  - "8001:80"  # Cambiar 8000 por 8001
+```
+
+### Puerto 8080 (phpMyAdmin) ya en uso
+```bash
+# Cambiar puerto de phpMyAdmin en docker-compose.yml
 ports:
   - "8081:80"  # Cambiar 8080 por 8081
 ```

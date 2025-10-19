@@ -18,7 +18,7 @@ APP_NAME="Laravel Vue Starter"
 APP_ENV=local
 APP_KEY=
 APP_DEBUG=true
-APP_URL=http://localhost:8080
+APP_URL=http://localhost:8000
 
 LOG_CHANNEL=stack
 LOG_DEPRECATIONS_CHANNEL=null
@@ -75,7 +75,7 @@ VITE_PUSHER_SCHEME="\${PUSHER_SCHEME}"
 VITE_PUSHER_APP_CLUSTER="\${PUSHER_APP_CLUSTER}"
 
 # Sanctum
-SANCTUM_STATEFUL_DOMAINS=localhost:8080
+SANCTUM_STATEFUL_DOMAINS=localhost:8000
 SESSION_DOMAIN=localhost
 EOF
 fi
@@ -109,7 +109,8 @@ docker-compose exec node npm run build
 
 echo "✅ ¡Proyecto iniciado exitosamente!"
 echo ""
-echo "🌐 Aplicación disponible en: http://localhost:8080"
+echo "🌐 Aplicación disponible en: http://localhost:8000"
+echo "🗄️ phpMyAdmin disponible en: http://localhost:8080"
 echo "🗄️ MySQL disponible en: localhost:3306"
 echo "🔴 Redis disponible en: localhost:6379"
 echo ""
