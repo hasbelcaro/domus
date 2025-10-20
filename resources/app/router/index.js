@@ -23,6 +23,7 @@ router.beforeEach(async (to, from, next) => {
         authStore.clearBrowserData();
         if(requiresAuth) {
             next({name: 'login'})
+            return;
         }
     }
 

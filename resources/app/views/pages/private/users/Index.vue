@@ -2,54 +2,66 @@
     <Page :title="page.title" :breadcrumbs="page.breadcrumbs" :actions="page.actions" @action="onPageAction">
 
         <template #filters v-if="page.toggleFilters">
-            <Filters @clear="onFiltersClear">
-                <FiltersRow>
-                    <FiltersCol>
-                        <TextInput name="first_name" :label="trans('users.labels.first_name')" v-model="mainQuery.filters.first_name.value"></TextInput>
-                    </FiltersCol>
-                    <FiltersCol>
-                        <TextInput name="last_name" :label="trans('users.labels.last_name')" v-model="mainQuery.filters.last_name.value"></TextInput>
-                    </FiltersCol>
-                    <FiltersCol>
-                        <TextInput name="email" type="email" :label="trans('users.labels.email')" v-model="mainQuery.filters.email.value"></TextInput>
-                    </FiltersCol>
-                    <FiltersCol>
-                        <Dropdown name="role" server="roles/search" :multiple="true" :label="trans('users.labels.role')" v-model="mainQuery.filters.role.value"></Dropdown>
-                    </FiltersCol>
-                </FiltersRow>
-            </Filters>
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-soft border border-gray-200 dark:border-gray-700 p-6 mb-6">
+                <Filters @clear="onFiltersClear">
+                    <FiltersRow>
+                        <FiltersCol>
+                            <TextInput name="first_name" :label="trans('users.labels.first_name')" v-model="mainQuery.filters.first_name.value"></TextInput>
+                        </FiltersCol>
+                        <FiltersCol>
+                            <TextInput name="last_name" :label="trans('users.labels.last_name')" v-model="mainQuery.filters.last_name.value"></TextInput>
+                        </FiltersCol>
+                        <FiltersCol>
+                            <TextInput name="email" type="email" :label="trans('users.labels.email')" v-model="mainQuery.filters.email.value"></TextInput>
+                        </FiltersCol>
+                        <FiltersCol>
+                            <Dropdown name="role" server="roles/search" :multiple="true" :label="trans('users.labels.role')" v-model="mainQuery.filters.role.value"></Dropdown>
+                        </FiltersCol>
+                    </FiltersRow>
+                </Filters>
+            </div>
         </template>
 
         <template #default>
-            <Table :id="page.id" v-if="table" :headers="table.headers" :sorting="table.sorting" :actions="table.actions" :records="table.records" :pagination="table.pagination" :is-loading="table.loading" @page-changed="onTablePageChange" @action="onTableAction" @sort="onTableSort">
-                <template v-slot:content-id="props">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 h-10 w-10">
-                            <img v-if="props.item.avatar_thumb_url" :src="props.item.avatar_thumb_url" class="h-10 w-10 rounded-full" alt=""/>
-                            <Avatar v-else class="w-10 h-10 text-gray-400 rounded-full"/>
-                        </div>
-                        <div class="ml-4">
-                            <div class="text-sm font-medium text-gray-900">
-                                {{ props.item.full_name }}
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-soft border border-gray-200 dark:border-gray-700 overflow-hidden">
+                <Table :id="page.id" v-if="table" :headers="table.headers" :sorting="table.sorting" :actions="table.actions" :records="table.records" :pagination="table.pagination" :is-loading="table.loading" @page-changed="onTablePageChange" @action="onTableAction" @sort="onTableSort">
+                    <template v-slot:content-id="props">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 h-10 w-10">
+                                <img v-if="props.item.avatar_thumb_url" :src="props.item.avatar_thumb_url" class="h-10 w-10 rounded-full object-cover" alt=""/>
+                                <div v-else class="h-10 w-10 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center">
+                                    <i class="fa fa-user text-primary-600 dark:text-primary-400"></i>
+                                </div>
                             </div>
-                            <div class="text-sm text-gray-500">
-                                {{ trans('users.labels.id') + ': ' + props.item.id }}
+                            <div class="ml-4">
+                                <div class="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                    {{ props.item.full_name }}
+                                </div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">
+                                    {{ trans('users.labels.id') + ': ' + props.item.id }}
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </template>
-                <template v-slot:content-status="props">
-                    <span v-if="props.item.email_verified_at" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800" v-html="trans('users.status.verified')"></span>
-                    <span v-else class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800" v-html="trans('users.status.not_verified')"></span>
-                </template>
-                <template v-slot:content-role="props">
-                    {{
-                        props.item.roles.map((entry) => {
-                            return entry.title
-                        }).join(', ')
-                    }}
-                </template>
-            </Table>
+                    </template>
+                    <template v-slot:content-status="props">
+                        <span v-if="props.item.email_verified_at" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success-100 text-success-800 dark:bg-success-900 dark:text-success-200">
+                            <div class="w-1.5 h-1.5 bg-success-500 rounded-full mr-1.5"></div>
+                            {{ trans('users.status.verified') }}
+                        </span>
+                        <span v-else class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-danger-100 text-danger-800 dark:bg-danger-900 dark:text-danger-200">
+                            <div class="w-1.5 h-1.5 bg-danger-500 rounded-full mr-1.5"></div>
+                            {{ trans('users.status.not_verified') }}
+                        </span>
+                    </template>
+                    <template v-slot:content-role="props">
+                        <div class="flex flex-wrap gap-1">
+                            <span v-for="role in props.item.roles" :key="role.id" class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200">
+                                {{ role.title }}
+                            </span>
+                        </div>
+                    </template>
+                </Table>
+            </div>
         </template>
     </Page>
 </template>
@@ -65,7 +77,6 @@ import {useAlertStore} from "@/stores";
 import alertHelpers from "@/helpers/alert";
 import Page from "@/views/layouts/Page";
 import Table from "@/views/components/Table";
-import Avatar from "@/views/components/icons/Avatar";
 import Filters from "@/views/components/filters/Filters";
 import FiltersRow from "@/views/components/filters/FiltersRow";
 import FiltersCol from "@/views/components/filters/FiltersCol";
@@ -81,7 +92,6 @@ export default defineComponent({
         Filters,
         Page,
         Table,
-        Avatar
     },
     setup() {
         const service = new UserService();

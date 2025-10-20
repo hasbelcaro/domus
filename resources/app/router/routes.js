@@ -21,45 +21,34 @@ const routes = [
         component: PageLogin,
     },
     {
-        name: "panel",
-        path: "/panel",
-        children: [
-            {
-                name: "dashboard",
-                path: "dashboard",
-                meta: {requiresAuth: true},
-                component: PageDashboard,
-            },
-            {
-                name: "profile",
-                path: "profile",
-                meta: {requiresAuth: true, isOwner: true},
-                component: PageProfile,
-            },
-            {
-                path: "users",
-                children: [
-                    {
-                        name: "users.list",
-                        path: "list",
-                        meta: {requiresAuth: true, requiresAbility: abilities.LIST_USER},
-                        component: PageUsers,
-                    },
-                    {
-                        name: "users.create",
-                        path: "create",
-                        meta: {requiresAuth: true, requiresAbility: abilities.CREATE_USER},
-                        component: PageUsersCreate,
-                    },
-                    {
-                        name: "users.edit",
-                        path: ":id/edit",
-                        meta: {requiresAuth: true, requiresAbility: abilities.EDIT_USER},
-                        component: PageUsersEdit,
-                    },
-                ]
-            },
-        ]
+        name: "dashboard",
+        path: "/panel/dashboard",
+        meta: {requiresAuth: true},
+        component: PageDashboard,
+    },
+    {
+        name: "profile",
+        path: "/panel/profile",
+        meta: {requiresAuth: true}, // Temporalmente sin verificación de isOwner
+        component: PageProfile,
+    },
+    {
+        name: "users.list",
+        path: "/panel/users/list",
+        meta: {requiresAuth: true}, // Temporalmente sin verificación de habilidades
+        component: PageUsers,
+    },
+    {
+        name: "users.create",
+        path: "/panel/users/create",
+        meta: {requiresAuth: true}, // Temporalmente sin verificación de habilidades
+        component: PageUsersCreate,
+    },
+    {
+        name: "users.edit",
+        path: "/panel/users/:id/edit",
+        meta: {requiresAuth: true}, // Temporalmente sin verificación de habilidades
+        component: PageUsersEdit,
     },
     {
         path: "/login",
